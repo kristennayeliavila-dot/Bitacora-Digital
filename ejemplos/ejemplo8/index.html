@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Estilo Responsivo</title>
+	<link rel="stylesheet" type="text/css" href="css/estilo.css">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<header>
+	<h1>Mi Página web Responsiva</h1>
+
+<div class="menu-icon" onclick="toggleMenu()">&#9776;</div>
+
+<nav id="navMenu">
+<ul>
+	<li><a href="index.html">Inicio</a></li>
+	<li><a href="acerca.html">Acerca de</a></li>
+	<li><a href="servicios.html">Servicios</a></li>
+	<li><a href="contacto.html">Contacto</a></li>
+</ul>	
+</nav>
+</header>
+
+<!-- SLIDER -->
+<section class="slider">
+	<div class="slides">
+		<div class="slide"><img src="img/banner1.jpg" alt=""></div>
+		<div class="slide"><img src="img/banner2.jpg" alt=""></div>
+		<div class="slide"><img src="img/banner3.jpg" alt=""></div>
+	</div>
+</section>
+<!-- FIN SLIDER -->
+
+<div class="container">
+
+<div class="main-content">
+	<div class="info-section">
+
+		<div class="info-text">
+			<h2>Bienvenidos a mi sitio web</h2>
+			<p>Lorem ipsum dolor sit amet, consectetur...</p>
+		</div>
+
+		<div class="info-image">
+			<img src="img/mamegoma.jpg" alt="imagen representativa">
+		</div>
+
+	</div>
+</div>
+
+<div class="sidebar">
+
+	<div class="sidebar-content">
+
+		<div class="video-section">
+			<h3>Video destacado</h3>
+
+			<div class="video-container">
+				<iframe width="560" height="315"
+				src="https://www.youtube.com/embed/nHGAAr-FjxY?si=w5TZhnRjXrILuera"
+				title="YouTube video player"
+				frameborder="0"
+				allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+				referrerpolicy="strict-origin-when-cross-origin"
+				allowfullscreen></iframe>
+			</div>
+
+		</div>
+
+		<div class="info-sidebar">
+			<h3>¿Sabias que?</h3>
+
+			<p>
+			Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod
+			tempor incididunt ut labore et dolore magna aliqua.
+			</p>
+
+			<ul>
+				<li>Tema 1</li>
+				<li>Tema 2</li>
+				<li>Tema 3</li>
+				<li>Tema 4</li>
+			</ul>
+
+		</div>
+
+	</div>
+
+</div>
+
+</div> <!-- cierre container -->
+
+<footer>
+	<p>Derechos de autor &copy; 2026 - Mi página Responsiva</p>
+</footer>
+
+<div class="floating-social">
+    <a href="#"><i class="fab fa-facebook-f"></i></a>
+    <a href="#"><i class="fab fa-instagram"></i></a>
+    <a href="#"><i class="fab fa-youtube"></i></a>
+</div>
+
+<script>
+
+function toggleMenu(){
+	const nav = document.querySelector("nav");
+	nav.classList.toggle("responsive");
+}
+
+const links = document.querySelectorAll("nav ul li a");
+
+links.forEach(link => {
+	link.addEventListener("click", function(){
+		links.forEach(l => l.classList.remove("active"));
+		this.classList.add("active");
+		document.querySelector("nav").classList.remove("responsive");
+	});
+});
+
+/* SLIDER AUTOMÁTICO */
+
+const slides = document.querySelector(".slides");
+
+if(slides){
+
+	let index=0;
+
+	const totalSlides=document.querySelectorAll(".slide").length;
+
+	setInterval(()=>{
+		index=(index+1)%totalSlides;
+		slides.style.transform=`translateX(-${index*100}%)`;
+	},3000);
+
+}
+
+</script>
+
+</body>
+</html>

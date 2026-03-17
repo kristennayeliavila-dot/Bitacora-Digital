@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estilo Responsivo</title>
+
+<link rel="stylesheet" type="text/css" href="css/interno.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+
+<body>
+
+<header>
+
+<h1>Mi Página web Responsiva</h1>
+
+<div class="menu-icon" onclick="toggleMenu()">&#9776;</div>
+
+<nav id="navMenu">
+<ul>
+<li><a href="index.html">Inicio</a></li>
+<li><a href="acerca.html">Acerca de</a></li>
+<li><a href="servicios.html">Servicios</a></li>
+<li><a href="contacto.html">Contacto</a></li>
+</ul>
+</nav>
+
+</header>
+
+
+<!-- SLIDER -->
+
+<section class="slider">
+
+<div class="slides">
+
+<div class="slide"><img src="img/banner1.jpg" alt=""></div>
+<div class="slide"><img src="img/banner2.jpg" alt=""></div>
+<div class="slide"><img src="img/banner3.jpg" alt=""></div>
+
+</div>
+
+</section>
+
+<!-- CONTENIDO -->
+
+<div class="full-content">
+
+<h2>Acerca de nosotros</h2>
+
+<p>
+Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod
+tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam,
+quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo
+consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse
+cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non
+proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+</p>
+
+</div>
+
+
+<footer>
+
+<p>Derechos de autor &copy; 2026 - Mi página Responsiva</p>
+
+</footer>
+
+
+<div class="floating-social">
+
+<a href="#"><i class="fab fa-facebook-f"></i></a>
+<a href="#"><i class="fab fa-instagram"></i></a>
+<a href="#"><i class="fab fa-youtube"></i></a>
+
+</div>
+
+
+<script>
+
+function toggleMenu(){
+const nav = document.querySelector("nav");
+nav.classList.toggle("responsive");
+}
+
+const links = document.querySelectorAll("nav ul li a");
+
+links.forEach(link => {
+
+link.addEventListener("click", function(){
+
+links.forEach(l => l.classList.remove("active"));
+this.classList.add("active");
+
+document.querySelector("nav").classList.remove("responsive");
+
+});
+
+});
+
+/* SLIDER */
+
+const slides = document.querySelector(".slides");
+
+if(slides){
+
+let index=0;
+const totalSlides=document.querySelectorAll(".slide").length;
+
+setInterval(()=>{
+
+index=(index+1)%totalSlides;
+slides.style.transform=`translateX(-${index*100}%)`;
+
+},3000);
+
+}
+
+</script>
+
+</body>
+</html>
